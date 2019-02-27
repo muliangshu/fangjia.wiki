@@ -1,30 +1,932 @@
-![](https://images2015.cnblogs.com/blog/911998/201603/911998-20160313205633319-924258473.png)
-# 目录
-## # 一、  数据分析有关的python库简介
-### (一)numpy
-　　Numpy是python科学计算的基础包，它提供以下功能（不限于此）：
-　　　　(1)快速高效的多维数组对象ndarray 
-　　　　(2)用于对数组执行元素级计算以及直接对数组执行数学运算的函数
-　　　　(3)用于读写硬盘上基于数组的数据集的工具
-　　　　(4)线性代数运算、傅里叶变换，以及随机数生成
-　　　　(5)用于将C、C++、Fortran代码集成到python的工具
-### (二)pandas
-    pandas提供了使我们能够快速便捷地处理结构化数据的大量数据结构和函数。pandas兼具Numpy高性能的数组计算功能以及电子表格和关系型数据（如SQL）灵活的数据处理能力。它提供了复杂精细的索引功能，以便更为便捷地完成重塑、切片和切块、聚合以及选取数据子集等操作。
-　　对于金融行业的用户，pandas提供了大量适用于金融数据的高性能时间序列功能和工具。
-　　DataFrame是pandas的一个对象，它是一个面向列的二维表结构，且含有行标和列标。
-　　ps.引用一段网上的话说明DataFrame的强大之处：
-　　Excel 2007及其以后的版本的最大行数是1048576，最大列数是16384，超过这个规模的数据Excel就会弹出个框框“此文本包含多行文本，无法放置在一个工作表中”。Pandas处理上千万的数据是易如反掌的事情，同时随后我们也将看到它比SQL有更强的表达能力，可以做很多复杂的操作，要写的code也更少。 说了一大堆它的好处，要实际感触还得动手码代码。
-### (三)matplotlib
-　　matplotlib是最流行的用于绘制数据图表的python库。
-### (四)scipy
-　　Scipy是一组专门解决科学计算中各种标准问题域的包的集合
-### (五)statsmodels
 
-### (六)scikit-learn
-## # 二、  数据的导入和导出
-## # 三、  数据筛选
-## # 四、  数据描述
-## # 五、  数据处理
-## # 六、  统计分析
-## # 七、  可视化
-## # 八、  其它
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="utf-8" />
+
+<div id="topics">
+	<div class = "post">
+		<h1 class = "postTitle">
+			<a id="cb_post_title_url" class="postTitle2" href="https://www.cnblogs.com/zzhzhao/p/5269217.html">python数据分析入门学习笔记</a>
+		</h1>
+		<div class="clear"></div>
+		<div class="postBody">
+			<div id="cnblogs_post_body" class="blogpost-body"><pre class="form-control font-rich has-selection"><br />目录<br /><span class="wmd-input-section"><span class="token p">一、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">数据分析有关的<span lang="EN-US">python</span>库简介<br /></span></span></span></pre>
+<p><span style="font-size: 13px; font-family: 'Microsoft YaHei';">(一)numpy</span></p>
+<p><span style="font-size: 13px; font-family: 'Microsoft YaHei';">(二)pandas</span></p>
+<p><span style="font-size: 13px; font-family: 'Microsoft YaHei';">(三)matplotlib</span></p>
+<p><span style="font-size: 13px; font-family: 'Microsoft YaHei';">(四)scipy</span></p>
+<p><span style="font-size: 13px; font-family: 'Microsoft YaHei';">(五)statsmodels</span></p>
+<p><span style="font-size: 13px; font-family: 'Microsoft YaHei';">(六)scikit-learn</span></p>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;"><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;" lang="EN-US">二、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">数据的导入和导出<br /></span></span></span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;" lang="EN-US">三、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">数据筛选<br /></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;" lang="EN-US">四、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">数据描述<br /></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;" lang="EN-US">五、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">数据处理<br /></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;" lang="EN-US">六、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">统计分析<br /></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;" lang="EN-US">七、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">可视化<br /></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;" lang="EN-US">八、<span style="font-variant-numeric: normal; font-variant-east-asian: normal; font-stretch: normal; font-size: 7pt; line-height: normal; font-family: 'Times New Roman';">&nbsp; </span></span><span style="font-size: 9pt; font-family: 微软雅黑, sans-serif;">其它</span></pre>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p">
+
+<img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160313205633319-924258473.png" alt="" width="595" height="902" /></span></span></pre>
+<hr />
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><br />前言：各种和数据分析相关python库的介绍<span class="token lf">（前言1~4<span class="token lf"><span class="token blockquote"><span class="token md md-gt">摘抄自《利用python进行数据分析》）<span class="token lf">
+<span class="token lf">
+<span class="token p">1.Numpy：<span class="token lf">
+　　<span class="token blockquote"><span class="token md md-gt">Numpy是python科学计算的基础包，它提供以下功能（不限于此）：<span class="token lf">
+　　　　<span class="token blockquote"><span class="token md md-gt">(1)快速高效的多维数组对象ndarray <span class="token lf">
+　　　　<span class="token blockquote"><span class="token md md-gt">(2)用于对数组执行元素级计算以及直接对数组执行数学运算的函数<span class="token lf">
+　　　　<span class="token blockquote"><span class="token md md-gt">(3)用于读写硬盘上基于数组的数据集的工具<span class="token lf">
+　　　　<span class="token blockquote"><span class="token md md-gt">(4)线性代数运算、傅里叶变换，以及随机数生成<span class="token lf">
+　　　　<span class="token blockquote"><span class="token md md-gt">(5)用于将C、C++、Fortran代码集成到python的工具<span class="token lf">
+<span class="token lf">
+<span class="token p">2.pandas<span class="token lf">
+　　<span class="token blockquote"><span class="token md md-gt">pandas提供了使我们能够快速便捷地处理结构化数据的大量数据结构和函数。pandas兼具Numpy高性能的数组计算功能以及电子表格和关系型数据（如SQL）灵活的数据处理能力。它提供了复杂精细的索引功能，以便更为便捷地完成重塑、切片和切块、聚合以及选取数据子集等操作。<span class="token lf">
+　　<span class="token blockquote"><span class="token md md-gt">对于金融行业的用户，pandas提供了大量适用于金融数据的高性能时间序列功能和工具。<span class="token lf">
+　　<span class="token blockquote"><span class="token md md-gt">DataFrame是pandas的一个对象，它是一个面向列的二维表结构，且含有行标和列标。<span class="token lf">
+　　<span class="token lf"><span class="token p">ps.引用一段网上的话说明DataFrame的强大之处：<span class="token lf">
+　　<span class="token blockquote"><span class="token md md-gt">Excel 2007及其以后的版本的最大行数是1048576，最大列数是16384，超过这个规模的数据Excel就会弹出个框框&ldquo;此文本包含多行文本，无法放置在一个工作表中&rdquo;。Pandas处理上千万的数据是易如反掌的事情，同时随后我们也将看到它比SQL有更强的表达能力，可以做很多复杂的操作，要写的code也更少。 说了一大堆它的好处，要实际感触还得动手码代码。<span class="token lf">
+<span class="token lf">
+<span class="token p">3.matplotlib<span class="token lf">
+　　<span class="token blockquote"><span class="token md md-gt">matplotlib是最流行的用于绘制数据图表的python库。<span class="token lf">
+<span class="token lf">
+<span class="token p">4.Scipy<span class="token lf">
+　　<span class="token blockquote"><span class="token md md-gt">Scipy是一组专门解决科学计算中各种标准问题域的包的集合。<br />5.statsmodels： https://github.com/statsmodels/statsmodels<br />6.scikit-learn： http://scikit-learn.org/stable/</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<hr />
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf">
+<span class="token p"><span style="font-size: 16px;">一.数据导入和导出</span><span class="token lf">
+<span class="token p">（一）读取csv文件<span class="token lf">
+<span class="token p"> 1.本地读取</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+df </span>= pd.read_csv(<span style="color: #800000;">'</span><span style="color: #800000;">E:\\tips.csv</span><span style="color: #800000;">'</span>)  <span style="color: #008000;">#</span><span style="color: #008000;">根据自己数据文件保存的路径填写(p.s.  python填写路径时，要么使用/，要么使用\\)<br />#<span style="color: #008000;">输出：
+<span style="color: #000000;">     total_bill   tip     sex smoker   day    time  size
+0         16.99  1.01  Female     No   Sun  Dinner     2
+1         10.34  1.66    Male     No   Sun  Dinner     3
+2         21.01  3.50    Male     No   Sun  Dinner     3
+3         23.68  3.31    Male     No   Sun  Dinner     2
+4         24.59  3.61  Female     No   Sun  Dinner     4
+5         25.29  4.71    Male     No   Sun  Dinner     4<span style="color: #000000;">
+..          ...   ...     ...    ...   ...     ...   ...
+240       27.18  2.00  Female    Yes   Sat  Dinner     2
+241       22.67  2.00    Male    Yes   Sat  Dinner     2
+242       17.82  1.75    Male     No   Sat  Dinner     2
+243       18.78  3.00  Female     No  Thur  Dinner     2<span style="color: #000000;">
+[244 rows x 7 columns]</span></span></span></span></span></pre>
+</div>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p">2.网络读取</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+data_url </span>= <span style="color: #800000;">"</span><span style="color: #800000;">https://raw.githubusercontent.com/mwaskom/seaborn-data/master/tips.csv</span><span style="color: #800000;">"</span> <span style="color: #008000;">#</span><span style="color: #008000;">填写url读取</span>
+df =<span style="color: #000000;"> pd.read_csv(data_url)
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出同上，为了节省篇幅这儿就不粘贴了</span></pre>
+</div>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p">3.read_csv详解<span class="token lf">
+<span class="token lf">
+<span class="token blockquote"><span class="token md md-gt">功能： Read CSV (comma-separated) file into DataFrame</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre>read_csv(filepath_or_buffer, sep=<span style="color: #800000;">'</span><span style="color: #800000;">,</span><span style="color: #800000;">'</span>, dialect=None, compression=<span style="color: #800000;">'</span><span style="color: #800000;">infer</span><span style="color: #800000;">'</span>, doublequote=True, escapechar=None, quotechar=<span style="color: #800000;">'</span><span style="color: #800000;">"</span><span style="color: #800000;">'</span>, quoting=0, skipinitialspace=False, lineterminator=None, header=<span style="color: #800000;">'</span><span style="color: #800000;">infer</span><span style="color: #800000;">'</span>, index_col=None, names=None, prefix=None, skiprows=None, skipfooter=None, skip_footer=0, na_values=None, true_values=None, false_values=None, delimiter=None, converters=None, dtype=None, usecols=None, engine=None, delim_whitespace=False, as_recarray=False, na_filter=True, compact_ints=False, use_unsigned=False, low_memory=True, buffer_lines=None, warn_bad_lines=True, error_bad_lines=True, keep_default_na=True, thousands=None, comment=None, decimal=<span style="color: #800000;">'</span><span style="color: #800000;">.</span><span style="color: #800000;">'</span>, parse_dates=False, keep_date_col=False, dayfirst=False, date_parser=None, memory_map=False, float_precision=None, nrows=None, iterator=False, chunksize=None, verbose=False, encoding=None, squeeze=False, mangle_dupe_cols=True, tupleize_cols=False, infer_datetime_format=False, skip_blank_lines=True)</pre>
+</div>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p">参数详解：<span class="token lf">
+<span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href">http://pandas.pydata.org/pandas-docs/stable/generated/pandas.read_csv.html<span class="token md md-paren-end"><span class="token lf">
+<span class="token lf">
+<span class="token p">(二)读取Mysql数据<span class="token lf">
+　　<span class="token p">假设数据库安装在本地，用户名为myusername,密码为mypassword,要读取mydb数据库中的数据</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> MySQLdb
+mysql_cn</span>= MySQLdb.connect(host=<span style="color: #800000;">'</span><span style="color: #800000;">localhost</span><span style="color: #800000;">'</span>, port=3306,user=<span style="color: #800000;">'</span><span style="color: #800000;">myusername</span><span style="color: #800000;">'</span>, passwd=<span style="color: #800000;">'</span><span style="color: #800000;">mypassword</span><span style="color: #800000;">'</span>, db=<span style="color: #800000;">'</span><span style="color: #800000;">mydb</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+df </span>= pd.read_sql(<span style="color: #800000;">'</span><span style="color: #800000;">select * from test;</span><span style="color: #800000;">'</span>, con=<span style="color: #000000;">mysql_cn)    
+mysql_cn.close()</span></pre>
+</div>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">上面的代码读取了test表中所有的数据到df中，而df的数据结构为Dataframe。
+ps.MySQL教程:http://www.runoob.com/mysql/mysql-tutorial.html
+(三)读取excel文件
+要读取excel文件还需要安装xlrd模块，pip install xlrd即可。</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre>df = pd.read_excel(<span style="color: #800000;">'</span><span style="color: #800000;">E:\\tips.xls</span><span style="color: #800000;">'</span>)</pre>
+</div>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">
+(四)数据导出到csv文件</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre>df.to_csv(<span style="color: #800000;">'</span><span style="color: #800000;">E:\\demo.csv</span><span style="color: #800000;">'</span>, encoding=<span style="color: #800000;">'</span><span style="color: #800000;">utf-8</span><span style="color: #800000;">'</span>, index=<span style="color: #000000;">False) 
+</span><span style="color: #008000;">#</span><span style="color: #008000;">index=False表示导出时去掉行名称，如果数据中含有中文，一般encoding指定为&lsquo;utf-8&rsquo;</span></pre>
+</div>
+<p>&nbsp;</p>
+<p><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">&nbsp;(五)读写SQL数据库</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> sqlite3
+con </span>= sqlite3.connect(<span style="color: #800000;">'</span><span style="color: #800000;">...</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+sql </span>= <span style="color: #800000;">'</span><span style="color: #800000;">...</span><span style="color: #800000;">'</span><span style="color: #000000;">
+df</span>=<span style="color: #000000;">pd.read_sql(sql,con)
+
+</span><span style="color: #008000;">#</span><span style="color: #008000;">help文件</span>
+<span style="color: #000000;">help(sqlite3.connect)
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+Help on built-<span style="color: #0000ff;">in</span> function connect <span style="color: #0000ff;">in</span><span style="color: #000000;"> module _sqlite3:
+
+connect(...)
+    connect(database[, timeout, isolation_level, detect_types, factory])
+    
+    Opens a connection to the SQLite database file </span>*database*<span style="color: #000000;">. You can use
+    </span><span style="color: #800000;">"</span><span style="color: #800000;">:memory:</span><span style="color: #800000;">"</span> to open a database connection to a database that resides <span style="color: #0000ff;">in</span><span style="color: #000000;">
+    RAM instead of on disk.
+</span><span style="color: #008000;">#</span><span style="color: #008000;">############</span>
+<span style="color: #000000;">help(pd.read_sql)
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+Help on function read_sql <span style="color: #0000ff;">in</span><span style="color: #000000;"> module pandas.io.sql:
+
+read_sql(sql, con, index_col</span>=None, coerce_float=True, params=None, parse_dates=None, columns=None, chunksize=<span style="color: #000000;">None)
+    Read SQL query </span><span style="color: #0000ff;">or</span> database table into a DataFrame.</pre>
+</div>
+<p>ps.数据库的代码是我直接从网络上粘贴过来的，没有测试过是不是可行，先贴上来。</p>
+<p>&nbsp;&nbsp;&nbsp; 数据库我还在摸索中，学习心得学习笔记之类的大家可以一起分享23333~</p>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"> 二.提取和筛选需要的数据
+（一）提取和查看相应数据 （用的是tips.csv的数据，数据来源：https://github.com/mwaskom/seaborn-data）</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #000000;">print df.head() #打印数据前五行<br />#输出
+   total_bill   tip     sex smoker  day    time  size
+</span><span style="color: #800080;">0</span>       <span style="color: #800080;">16.99</span>  <span style="color: #800080;">1.01</span>  Female     No  Sun  Dinner     <span style="color: #800080;">2</span>
+<span style="color: #800080;">1</span>       <span style="color: #800080;">10.34</span>  <span style="color: #800080;">1.66</span>    Male     No  Sun  Dinner     <span style="color: #800080;">3</span>
+<span style="color: #800080;">2</span>       <span style="color: #800080;">21.01</span>  <span style="color: #800080;">3.50</span>    Male     No  Sun  Dinner     <span style="color: #800080;">3</span>
+<span style="color: #800080;">3</span>       <span style="color: #800080;">23.68</span>  <span style="color: #800080;">3.31</span>    Male     No  Sun  Dinner     <span style="color: #800080;">2</span>
+<span style="color: #800080;">4</span>       <span style="color: #800080;">24.59</span>  <span style="color: #800080;">3.61</span>  Female     No  Sun  Dinner     <span style="color: #800080;">4</span></pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #000000;">print df.tail()  #打印数据后5行
+#输出
+     total_bill   tip     sex smoker   day    time  size
+</span><span style="color: #800080;">239</span>       <span style="color: #800080;">29.03</span>  <span style="color: #800080;">5.92</span>    Male     No   Sat  Dinner     <span style="color: #800080;">3</span>
+<span style="color: #800080;">240</span>       <span style="color: #800080;">27.18</span>  <span style="color: #800080;">2.00</span>  Female    Yes   Sat  Dinner     <span style="color: #800080;">2</span>
+<span style="color: #800080;">241</span>       <span style="color: #800080;">22.67</span>  <span style="color: #800080;">2.00</span>    Male    Yes   Sat  Dinner     <span style="color: #800080;">2</span>
+<span style="color: #800080;">242</span>       <span style="color: #800080;">17.82</span>  <span style="color: #800080;">1.75</span>    Male     No   Sat  Dinner     <span style="color: #800080;">2</span>
+<span style="color: #800080;">243</span>       <span style="color: #800080;">18.78</span>  <span style="color: #800080;">3.00</span>  Female     No  Thur  Dinner     <span style="color: #800080;">2</span></pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> df.columns  <span style="color: #008000;">#</span><span style="color: #008000;">打印列名</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+Index([u<span style="color: #800000;">'</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">'</span>, u<span style="color: #800000;">'</span><span style="color: #800000;">tip</span><span style="color: #800000;">'</span>, u<span style="color: #800000;">'</span><span style="color: #800000;">sex</span><span style="color: #800000;">'</span>, u<span style="color: #800000;">'</span><span style="color: #800000;">smoker</span><span style="color: #800000;">'</span>, u<span style="color: #800000;">'</span><span style="color: #800000;">day</span><span style="color: #800000;">'</span>, u<span style="color: #800000;">'</span><span style="color: #800000;">time</span><span style="color: #800000;">'</span>, u<span style="color: #800000;">'</span><span style="color: #800000;">size</span><span style="color: #800000;">'</span>], dtype=<span style="color: #800000;">'</span><span style="color: #800000;">object</span><span style="color: #800000;">'</span>)</pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> df.index  <span style="color: #008000;">#</span><span style="color: #008000;">打印行名</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+Int64Index([  0,   1,   2,   3,   4,   5,   6,   7,   8,   9<span style="color: #000000;">,
+            ...
+            </span>234, 235, 236, 237, 238, 239, 240, 241, 242, 243<span style="color: #000000;">],
+           dtype</span>=<span style="color: #800000;">'</span><span style="color: #800000;">int64</span><span style="color: #800000;">'</span>, length=244)</pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> df.ix[10:20, 0:3]  <span style="color: #008000;">#</span><span style="color: #008000;">打印10~20行前三列数据</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">    total_bill   tip     sex
+</span>10       10.27  1.71<span style="color: #000000;">    Male
+</span>11       35.26  5.00<span style="color: #000000;">  Female
+</span>12       15.42  1.57<span style="color: #000000;">    Male
+</span>13       18.43  3.00<span style="color: #000000;">    Male
+</span>14       14.83  3.02<span style="color: #000000;">  Female
+</span>15       21.58  3.92<span style="color: #000000;">    Male
+</span>16       10.33  1.67<span style="color: #000000;">  Female
+</span>17       16.29  3.71<span style="color: #000000;">    Male
+</span>18       16.97  3.50<span style="color: #000000;">  Female
+</span>19       20.65  3.35<span style="color: #000000;">    Male
+</span>20       17.92  4.08    Male</pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">提取不连续行和列的数据，这个例子提取的是第1,3,5行，第2,4列的数据</span>
+df.iloc[[1,3,5],[2,4<span style="color: #000000;">]]
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">    sex  day
+</span>1<span style="color: #000000;">  Male  Sun
+</span>3<span style="color: #000000;">  Male  Sun
+</span>5  Male  Sun</pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">专门提取某一个数据，这个例子提取的是第三行，第二列数据（默认从0开始算哈）</span>
+df.iat[3,2<span style="color: #000000;">]
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #800000;">'</span><span style="color: #800000;">Male</span><span style="color: #800000;">'</span></pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> df.drop(df.columns[1, 2], axis = 1) <span style="color: #008000;">#</span><span style="color: #008000;">舍弃数据前两列</span>
+<span style="color: #0000ff;">print</span> df.drop(df.columns[[1, 2]], axis = 0) <span style="color: #008000;">#</span><span style="color: #008000;">舍弃数据前两行</span><span style="color: #008000;">
+#</span><span style="color: #008000;">为了节省篇幅结果就不贴出来了哈~</span></pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> df.shape <span style="color: #008000;">#</span><span style="color: #008000;">打印维度</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+(244, 7)</pre>
+</div>
+<div class="cnblogs_code">
+<pre>df.iloc[3] <span style="color: #008000;">#</span><span style="color: #008000;">选取第3行</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出1</span>
+total_bill     23.68<span style="color: #000000;">
+tip             </span>3.31<span style="color: #000000;">
+sex             Male
+smoker            No
+day              Sun
+time          Dinner
+size               </span>2<span style="color: #000000;">
+Name: </span>3<span style="color: #000000;">, dtype: object
+
+df.iloc[</span>2:4] <span style="color: #008000;">#</span><span style="color: #008000;">选取第2到第3行</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出2</span>
+<span style="color: #000000;">   total_bill   tip   sex smoker  day    time  size
+</span>2       21.01  3.50  Male     No  Sun  Dinner     3
+3       23.68  3.31  Male     No  Sun  Dinner     2<span style="color: #000000;">
+
+df.iloc[0,</span>1] <span style="color: #008000;">#</span><span style="color: #008000;">选取第0行1列的元素</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出3</span>
+1.01</pre>
+</div>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">(二)筛选出需要的数据（用的是tips.csv的数据，数据来源：https://github.com/mwaskom/seaborn-data）</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">example:假设我们要筛选出小费大于$8的数据</span>
+df[df.tip&gt;8<span style="color: #000000;">]
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">     total_bill  tip   sex smoker  day    time  size
+</span>170       50.81   10  Male    Yes  Sat  Dinner     3
+212       48.33    9  Male     No  Sat  Dinner     4</pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">数据筛选同样可以用&rdquo;或&ldquo;和&rdquo;且&ldquo;作为筛选条件，比如</span><span style="color: #008000;">
+#</span><span style="color: #008000;">1</span>
+df[(df.tip&gt;7)|(df.total_bill&gt;50)] <span style="color: #008000;">#</span><span style="color: #008000;">筛选出小费大于$7或总账单大于$50的数据</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">     total_bill    tip   sex smoker  day    time  size
+</span>23        39.42   7.58  Male     No  Sat  Dinner     4
+170       50.81  10.00  Male    Yes  Sat  Dinner     3
+212       48.33   9.00  Male     No  Sat  Dinner     4
+
+<span style="color: #008000;">#</span><span style="color: #008000;">2</span>
+df[(df.tip&gt;7)&amp;(df.total_bill&gt;50)]<span style="color: #008000;">#</span><span style="color: #008000;">筛选出小费大于$7且总账单大于$50的数据</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">     total_bill  tip   sex smoker  day    time  size
+</span>170       50.81   10  Male    Yes  Sat  Dinner     3</pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">接上</span><span style="color: #008000;">
+#</span><span style="color: #008000;">假如加入了筛选条件后，我们只关心day和time</span>
+df[[<span style="color: #800000;">'</span><span style="color: #800000;">day</span><span style="color: #800000;">'</span>,<span style="color: #800000;">'</span><span style="color: #800000;">time</span><span style="color: #800000;">'</span>]][(df.tip&gt;7)|(df.total_bill&gt;50<span style="color: #000000;">)]
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">     day    time
+</span>23<span style="color: #000000;">   Sat  Dinner
+</span>170<span style="color: #000000;">  Sat  Dinner
+</span>212  Sat  Dinner</pre>
+</div>
+<p>&nbsp;</p>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">  三.统计描述（用的是tips.csv的数据，数据来源：https://github.com/mwaskom/seaborn-data）</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span><span style="color: #000000;"> df.describe() #描述性统计
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出  各指标都比较简单就不解释了哈</span>
+<span style="color: #000000;">       total_bill         tip        size
+count  </span>244.000000  244.000000  244.000000<span style="color: #000000;">
+mean    </span>19.785943    2.998279    2.569672<span style="color: #000000;">
+std      </span>8.902412    1.383638    0.951100<span style="color: #000000;">
+min      </span>3.070000    1.000000    1.000000
+25%     13.347500    2.000000    2.000000
+50%     17.795000    2.900000    2.000000
+75%     24.127500    3.562500    3.000000<span style="color: #000000;">
+max     </span>50.810000   10.000000    6.000000</pre>
+</div>
+<p>&nbsp;</p>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">
+四.数据处理<br /><br />(一)数据转置（用的是tips.csv的数据，数据来源：https://github.com/mwaskom/seaborn-data）<br /></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span><span style="color: #000000;"> df.T
+</span><span style="color: #008000;">#</span><span style="color: #008000;">output</span>
+               0       1       2       3       4       5       6       7<span style="color: #000000;">    \
+total_bill   </span>16.99   10.34   21.01   23.68   24.59   25.29    8.77   26.88<span style="color: #000000;">   
+tip           </span>1.01    1.66     3.5    3.31    3.61    4.71       2    3.12<span style="color: #000000;">   
+sex         Female    Male    Male    Male  Female    Male    Male    Male   
+smoker          No      No      No      No      No      No      No      No   
+day            Sun     Sun     Sun     Sun     Sun     Sun     Sun     Sun   
+time        Dinner  Dinner  Dinner  Dinner  Dinner  Dinner  Dinner  Dinner   
+size             </span>2       3       3       2       4       4       2       4   
+
+               8       9     ...       234     235     236     237     238<span style="color: #000000;">  \
+total_bill   </span>15.04   14.78   ...     15.53   10.07    12.6   32.83   35.83<span style="color: #000000;">   
+tip           </span>1.96    3.23   ...         3    1.25       1    1.17    4.67<span style="color: #000000;">   
+sex           Male    Male   ...      Male    Male    Male    Male  Female   
+smoker          No      No   ...       Yes      No     Yes     Yes      No   
+day            Sun     Sun   ...       Sat     Sat     Sat     Sat     Sat   
+time        Dinner  Dinner   ...    Dinner  Dinner  Dinner  Dinner  Dinner   
+size             </span>2       2   ...         2       2       2       2       3   
+
+               239     240     241     242     243<span style="color: #000000;">  
+total_bill   </span>29.03   27.18   22.67   17.82   18.78<span style="color: #000000;">  
+tip           </span>5.92       2       2    1.75       3<span style="color: #000000;">  
+sex           Male  Female    Male    Male  Female  
+smoker          No     Yes     Yes      No      No  
+day            Sat     Sat     Sat     Sat    Thur  
+time        Dinner  Dinner  Dinner  Dinner  Dinner  
+size             </span>3       2       2       2       2<span style="color: #000000;">  
+
+[</span>7 rows x 244 columns]</pre>
+</div>
+<p>&nbsp;</p>
+<p>&nbsp;(二)数据排序（用的是tips.csv的数据，数据来源：https://github.com/mwaskom/seaborn-data）</p>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre>df.sort_values(by=<span style="color: #800000;">'</span><span style="color: #800000;">tip</span><span style="color: #800000;">'</span>)  <span style="color: #008000;">#</span><span style="color: #008000;">按tip列升序排序</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出（为了不占篇幅我简化了一部分）</span>
+<span style="color: #000000;">     total_bill    tip     sex smoker   day    time  size
+</span>67         3.07   1.00  Female    Yes   Sat  Dinner     1
+236       12.60   1.00    Male    Yes   Sat  Dinner     2
+92         5.75   1.00  Female    Yes   Fri  Dinner     2
+111        7.25   1.00  Female     No   Sat  Dinner     1<span style="color: #000000;">
+0         </span>16.99   1.01  Female     No   Sun  Dinner     2<span style="color: #000000;">
+..          ...    ...     ...    ...   ...     ...   ...
+</span>214       28.17   6.50  Female    Yes   Sat  Dinner     3
+141       34.30   6.70    Male     No  Thur   Lunch     6
+59        48.27   6.73    Male     No   Sat  Dinner     4
+23        39.42   7.58    Male     No   Sat  Dinner     4
+212       48.33   9.00    Male     No   Sat  Dinner     4
+170       50.81  10.00    Male    Yes   Sat  Dinner     3<span style="color: #000000;">
+
+[</span>244 rows x 7 columns]</pre>
+</div>
+<p>&nbsp;</p>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">(三)缺失值处理<br /><br />1.填充缺失值(数据来自《利用python进行数据分析》第二章 </span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span style="color: #800000;">usagov_bitly_data2012-03-16-1331923249.txt，需要的同学可以找我要)<br /><br /></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span> json  <span style="color: #008000;">#</span><span style="color: #008000;">python有许多内置或第三方模块可以将JSON字符串转换成python字典对象</span>
+<span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> numpy as np
+</span><span style="color: #0000ff;">from</span> pandas <span style="color: #0000ff;">import</span><span style="color: #000000;"> DataFrame
+path </span>= <span style="color: #800000;">'</span><span style="color: #800000;">F:\PycharmProjects\pydata-book-master\ch02\usagov_bitly_data2012-03-16-1331923249.txt</span><span style="color: #800000;">'</span> <span style="color: #008000;">#</span><span style="color: #008000;">根据自己的路径填写</span>
+records = [json.loads(line) <span style="color: #0000ff;">for</span> line <span style="color: #0000ff;">in</span><span style="color: #000000;"> open(path)]
+frame </span>=<span style="color: #000000;"> DataFrame(records)
+frame[</span><span style="color: #800000;">'</span><span style="color: #800000;">tz</span><span style="color: #800000;">'</span><span style="color: #000000;">]
+
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出（为了节省篇幅我删除了部分输出结果）</span>
+0          America/<span style="color: #000000;">New_York
+</span>1            America/<span style="color: #000000;">Denver
+</span>2          America/<span style="color: #000000;">New_York
+</span>3         America/<span style="color: #000000;">Sao_Paulo
+</span>4          America/<span style="color: #000000;">New_York
+</span>5          America/<span style="color: #000000;">New_York
+</span>6             Europe/<span style="color: #000000;">Warsaw
+</span>7                          
+8                          
+9                          
+10      America/<span style="color: #000000;">Los_Angeles
+</span>11         America/<span style="color: #000000;">New_York
+</span>12         America/<span style="color: #000000;">New_York
+</span>13<span style="color: #000000;">                      NaN</span><span style="color: #000000;">
+               ...         
+</span><span style="color: #000000;">Name: tz, dtype: object</span></pre>
+</div>
+<p>从以上输出值可以看出数据存在未知或缺失值，接着咱们来处理缺失值。</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> frame[<span style="color: #800000;">'</span><span style="color: #800000;">tz</span><span style="color: #800000;">'</span>].fillna(1111111111111)  <span style="color: #008000;">#</span><span style="color: #008000;">以数字代替缺失值</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出结果（为了节省篇幅我删除了部分输出结果）</span>
+0          America/<span style="color: #000000;">New_York
+</span>1            America/<span style="color: #000000;">Denver
+</span>2          America/<span style="color: #000000;">New_York
+</span>3         America/<span style="color: #000000;">Sao_Paulo
+</span>4          America/<span style="color: #000000;">New_York
+</span>5          America/<span style="color: #000000;">New_York
+</span>6             Europe/<span style="color: #000000;">Warsaw
+</span>7                          
+8                          
+9                          
+10      America/<span style="color: #000000;">Los_Angeles
+</span>11         America/<span style="color: #000000;">New_York
+</span>12         America/<span style="color: #000000;">New_York
+</span>13            1111111111111
+<span style="color: #000000;">Name: tz, dtype: object</span></pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> frame[<span style="color: #800000;">'</span><span style="color: #800000;">tz</span><span style="color: #800000;">'</span>].fillna(<span style="color: #800000;">'</span><span style="color: #800000;">YuJie2333333333333</span><span style="color: #800000;">'</span>) <span style="color: #008000;">#</span><span style="color: #008000;">用字符串代替缺失值</span>
+<span style="color: #000000;">#输出（为了节省篇幅我删除了部分输出结果）
+0          America</span>/<span style="color: #000000;">New_York
+</span>1            America/<span style="color: #000000;">Denver
+</span>2          America/<span style="color: #000000;">New_York
+</span>3         America/<span style="color: #000000;">Sao_Paulo
+</span>4          America/<span style="color: #000000;">New_York
+</span>5          America/<span style="color: #000000;">New_York
+</span>6             Europe/<span style="color: #000000;">Warsaw
+</span>7                          
+8                          
+9                          
+10      America/<span style="color: #000000;">Los_Angeles
+</span>11         America/<span style="color: #000000;">New_York
+</span>12         America/<span style="color: #000000;">New_York
+</span>13<span style="color: #000000;">       YuJie2333333333333
+</span><span style="color: #000000;">Name: tz, dtype: object</span></pre>
+</div>
+<p>还有：</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> frame[<span style="color: #800000;">'</span><span style="color: #800000;">tz</span><span style="color: #800000;">'</span>].fillna(method=<span style="color: #800000;">'</span><span style="color: #800000;">pad</span><span style="color: #800000;">'</span>) <span style="color: #008000;">#</span><span style="color: #008000;">用前一个数据代替缺失值</span>
+<span style="color: #0000ff;">print</span> frame[<span style="color: #800000;">'</span><span style="color: #800000;">tz</span><span style="color: #800000;">'</span>].fillna(method=<span style="color: #800000;">'</span><span style="color: #800000;">bfill</span><span style="color: #800000;">'</span>) <span style="color: #008000;">#</span><span style="color: #008000;">用后一个数据代替缺失值</span></pre>
+</div>
+<p>2.删除缺失值 （数据同上）</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> frame[<span style="color: #800000;">'</span><span style="color: #800000;">tz</span><span style="color: #800000;">'</span>].dropna(axis=0) <span style="color: #008000;">#</span><span style="color: #008000;">删除缺失行</span>
+<span style="color: #0000ff;">print</span> frame[<span style="color: #800000;">'</span><span style="color: #800000;">tz</span><span style="color: #800000;">'</span>].dropna(axis=1) <span style="color: #008000;">#</span><span style="color: #008000;">删除缺失列</span></pre>
+</div>
+<p>3.插值法填补缺失值</p>
+<p>由于没有数据，这儿插播一个小知识点：创建一个随机的数据框</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> numpy as np
+</span><span style="color: #008000;">#</span><span style="color: #008000;">创建一个6*4的数据框，randn函数用于创建随机数</span>
+czf_data = pd.DataFrame(np.random.randn(6,4),columns=list(<span style="color: #800000;">'</span><span style="color: #800000;">ABCD</span><span style="color: #800000;">'</span><span style="color: #000000;">)) 
+czf_data
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">          A         B         C         D
+0  </span>0.355690  1.165004  0.810392 -0.818982
+1  0.496757 -0.490954 -0.407960 -0.493502
+2 -0.202123 -0.842278 -0.948464  0.223771
+3  0.969445  1.357910 -0.479598 -1.199428
+4  0.125290  0.943056 -0.082404 -0.363640
+5 -1.762905 -1.471447  0.351570 -1.546152</pre>
+</div>
+<p>好啦，数据就出来了。接着我们用空值替换数值，创造出一个含有空值的DataFrame。</p>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">把第二列数据设置为缺失值</span>
+czf_data.ix[2,:]=<span style="color: #000000;">np.nan
+czf_data
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">          A         B         C         D
+0  </span>0.355690  1.165004  0.810392 -0.818982
+1  0.496757 -0.490954 -0.407960 -0.493502
+2<span style="color: #000000;">       NaN       NaN       NaN       NaN
+</span>3  0.969445  1.357910 -0.479598 -1.199428
+4  0.125290  0.943056 -0.082404 -0.363640
+5 -1.762905 -1.471447  0.351570 -1.546152</pre>
+</div>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">接着就可以利用插值法填补空缺值了~</span>
+<span style="color: #0000ff;">print</span><span style="color: #000000;"> czf_data.interpolate()
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">          A         B         C         D
+0  </span>0.355690  1.165004  0.810392 -0.818982
+1  0.496757 -0.490954 -0.407960 -0.493502
+2  0.733101  0.433478 -0.443779 -0.846465
+3  0.969445  1.357910 -0.479598 -1.199428
+4  0.125290  0.943056 -0.082404 -0.363640
+5 -1.762905 -1.471447  0.351570 -1.546152</pre>
+</div>
+<p>&nbsp;</p>
+<p>&nbsp;(四)数据分组（用的是tips.csv的数据，数据来源：https://github.com/mwaskom/seaborn-data）</p>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre>group = df.groupby(<span style="color: #800000;">'</span><span style="color: #800000;">day</span><span style="color: #800000;">'</span><span style="color: #000000;">)  #按day这一列进行分组
+</span><span style="color: #008000;">#</span><span style="color: #008000;">1</span>
+<span style="color: #0000ff;">print</span> group.first()<span style="color: #008000;">#</span><span style="color: #008000;">打印每一组的第一行数据</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">      total_bill   tip     sex smoker    time  size
+day                                                
+Fri        </span>28.97  3.00    Male    Yes  Dinner     2<span style="color: #000000;">
+Sat        </span>20.65  3.35    Male     No  Dinner     3<span style="color: #000000;">
+Sun        </span>16.99  1.01  Female     No  Dinner     2<span style="color: #000000;">
+Thur       </span>27.20  4.00    Male     No   Lunch     4
+<span style="color: #008000;">#</span><span style="color: #008000;">2</span>
+<span style="color: #0000ff;">print</span> group.last()<span style="color: #008000;">#</span><span style="color: #008000;">打印每一组的最后一行数据</span><span style="color: #008000;">
+#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">      total_bill   tip     sex smoker    time  size
+day                                                
+Fri        </span>10.09  2.00  Female    Yes   Lunch     2<span style="color: #000000;">
+Sat        </span>17.82  1.75    Male     No  Dinner     2<span style="color: #000000;">
+Sun        </span>15.69  1.50    Male    Yes  Dinner     2<span style="color: #000000;">
+Thur       </span>18.78  3.00  Female     No  Dinner     2</pre>
+</div>
+<p>&nbsp;</p>
+<p>(五)值替换</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> numpy as np
+</span><span style="color: #008000;">#</span><span style="color: #008000;">首先创造一个Series（没有数据情况下的福音233）</span>
+Series = pd.Series([0,1,2,3,4,5<span style="color: #000000;">])
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #000000;">Series
+0    0
+</span>1    1
+2    2
+3    3
+4    4
+5    5<span style="color: #000000;">
+dtype: int64</span></pre>
+</div>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">数值替换，例如将0换成10000000000000</span>
+<span style="color: #0000ff;">print</span> Series.replace(0,10000000000000<span style="color: #000000;">)
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+0    10000000000000
+1                 1
+2                 2
+3                 3
+4                 4
+5                 5<span style="color: #000000;">
+dtype: int64</span></pre>
+</div>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">列和列的替换同理</span>
+<span style="color: #0000ff;">print</span> Series.replace([0,1,2,3,4,5]，[11111,222222,3333333,44444,55555,666666<span style="color: #000000;">])
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+0      11111
+1     222222
+2    3333333
+3      44444
+4      55555
+5     666666<span style="color: #000000;">
+dtype: int64</span></pre>
+</div>
+<p>&nbsp;</p>
+<p>五.统计分析</p>
+<p>(一)t检验</p>
+<p>1.独立样本t检验</p>
+<p>两独立样本t检验就是根据样本数据对两个样本来自的两独立总体的均值是否有显著差异进行推断；进行两独立样本t检验的条件是，两样本的总体相互独立且符合正态分布。</p>
+<p>开始找不到合适的数据，我就在网上随便摘抄了个spss做独立样本t检验的实例数据作为例子大家暂时看着吧找到合适的例子再给大家举~</p>
+<p>数据如下，我将数据保存为本地xlsx格式：</p>
+<div class="cnblogs_code">
+<pre><span style="color: #000000;">   group  data
+0      </span>1    34
+1      1    37
+2      1    28
+3      1    36
+4      1    30
+5      2    43
+6      2    45
+7      2    47
+8      2    49
+9      2    39</pre>
+</div>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">from</span> scipy.stats <span style="color: #0000ff;">import</span><span style="color: #000000;"> ttest_ind
+IS_t_test </span>= pd.read_excel(<span style="color: #800000;">'</span><span style="color: #800000;">E:\\IS_t_test.xlsx</span><span style="color: #800000;">'</span><span style="color: #000000;">) 
+Group1 </span>= IS_t_test[IS_t_test[<span style="color: #800000;">'</span><span style="color: #800000;">group</span><span style="color: #800000;">'</span>]==1][<span style="color: #800000;">'</span><span style="color: #800000;">data</span><span style="color: #800000;">'</span><span style="color: #000000;">]
+Group2 </span>= IS_t_test[IS_t_test[<span style="color: #800000;">'</span><span style="color: #800000;">group</span><span style="color: #800000;">'</span>]==2][<span style="color: #800000;">'</span><span style="color: #800000;">data</span><span style="color: #800000;">'</span><span style="color: #000000;">]
+</span><span style="color: #0000ff;">print</span><span style="color: #000000;"> ttest_ind(Group1,Group2)
+
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+(-4.7515451390104353, 0.0014423819408438474) </pre>
+</div>
+<p>&nbsp;</p>
+<p>输出结果的第一个元素为t值，第二个元素为p-value</p>
+<p>ttest_ind默认两组数据方差齐性的，如果想要设置默认方差不齐，可以设置equal_var=False</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">print</span> ttest_ind(Group1,Group2,equal_var=<span style="color: #000000;">True)
+</span><span style="color: #0000ff;">print</span> ttest_ind(Group1,Group2,equal_var=<span style="color: #000000;">False)
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+(-4.7515451390104353, 0.0014423819408438474<span style="color: #000000;">)
+(</span>-4.7515451390104353, 0.0014425608643614844)</pre>
+</div>
+<p>&nbsp;</p>
+<p>2.配对样本t检验</p>
+<p>同样找不到数据，让我们暂且假设上边独立样本是配对样本吧，使用同样的数据。</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">from</span> scipy.stats <span style="color: #0000ff;">import</span><span style="color: #000000;"> ttest_rel
+IS_t_test </span>= pd.read_excel(<span style="color: #800000;">'</span><span style="color: #800000;">E:\\IS_t_test.xlsx</span><span style="color: #800000;">'</span><span style="color: #000000;">) 
+Group1 </span>= IS_t_test[IS_t_test[<span style="color: #800000;">'</span><span style="color: #800000;">group</span><span style="color: #800000;">'</span>]==1][<span style="color: #800000;">'</span><span style="color: #800000;">data</span><span style="color: #800000;">'</span><span style="color: #000000;">]
+Group2 </span>= IS_t_test[IS_t_test[<span style="color: #800000;">'</span><span style="color: #800000;">group</span><span style="color: #800000;">'</span>]==2][<span style="color: #800000;">'</span><span style="color: #800000;">data</span><span style="color: #800000;">'</span><span style="color: #000000;">]
+</span><span style="color: #0000ff;">print</span><span style="color: #000000;"> ttest_rel(Group1,Group2)
+
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+(-5.6873679190073361, 0.00471961872448184)</pre>
+</div>
+<p>同样的，输出结果的第一个元素为t值，第二个元素为p-value。</p>
+<p>&nbsp;</p>
+<p>&nbsp;(二)方差分析</p>
+<p>1.单因素方差分析</p>
+<p>这里依然沿用t检验的数据</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">from</span> scipy <span style="color: #0000ff;">import</span><span style="color: #000000;"> stats
+IS_t_test </span>= pd.read_excel(<span style="color: #800000;">'</span><span style="color: #800000;">E:\\IS_t_test.xlsx</span><span style="color: #800000;">'</span><span style="color: #000000;">) 
+Group1 </span>= IS_t_test[IS_t_test[<span style="color: #800000;">'</span><span style="color: #800000;">group</span><span style="color: #800000;">'</span>]==1][<span style="color: #800000;">'</span><span style="color: #800000;">data</span><span style="color: #800000;">'</span><span style="color: #000000;">]
+Group2 </span>= IS_t_test[IS_t_test[<span style="color: #800000;">'</span><span style="color: #800000;">group</span><span style="color: #800000;">'</span>]==2][<span style="color: #800000;">'</span><span style="color: #800000;">data</span><span style="color: #800000;">'</span><span style="color: #000000;">]
+w,p </span>= stats.levene(*<span style="color: #000000;">args)
+</span><span style="color: #008000;">#</span><span style="color: #008000;">levene方差齐性检验。levene(*args, **kwds)  Perform Levene test for equal variances.如果p&lt;0.05，则方差不齐</span>
+<span style="color: #0000ff;">print</span><span style="color: #000000;"> w,p
+</span><span style="color: #008000;">#</span><span style="color: #008000;">进行方差分析</span>
+f,p = stats.f_oneway(*<span style="color: #000000;">args)
+</span><span style="color: #0000ff;">print</span><span style="color: #000000;"> f,p
+
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+(0.019607843137254936, 0.89209916055865535<span style="color: #000000;">)
+</span>22.5771812081 0.00144238194084</pre>
+</div>
+<p>2.多因素方差分析</p>
+<p>&nbsp;&nbsp;&nbsp; 数据是我从网上找的多因素方差分析的一个例子，研究区组和营养素对体重的影响。我做成了excel文件，需要的同学可以问我要哈~做多因素方差分析需要加载statsmodels模块，如果电脑没有安装可以pip install一下。</p>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">数据导入</span>
+<span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+MANOVA</span>=pd.read_excel(<span style="color: #800000;">'</span><span style="color: #800000;">E:\\MANOVA.xlsx</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+MANOVA
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出（为了节省篇幅删掉了中间部分的输出结果）<br /></span><span style="color: #000000;">    id  nutrient  weight
+0    </span>1         1    50.1
+1    2         1    47.8
+2    3         1    53.1
+3    4         1    63.5
+4    5         1    71.2
+5    6         1    41.4
+.......................
+21   6         3    38.5
+22   7         3    51.2
+23   8         3    46.2</pre>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">多因素方差分析</span>
+<span style="color: #0000ff;">from</span> statsmodels.formula.api <span style="color: #0000ff;">import</span><span style="color: #000000;"> ols
+</span><span style="color: #0000ff;">from</span> statsmodels.stats.anova <span style="color: #0000ff;">import</span><span style="color: #000000;"> anova_lm
+formula </span>= <span style="color: #800000;">'</span><span style="color: #800000;">weight~C(id)+C(nutrient)+C(id):C(nutrient)</span><span style="color: #800000;">'</span><span style="color: #000000;">
+anova_results </span>=<span style="color: #000000;"> anova_lm(ols(formula,MANOVA).fit())
+</span><span style="color: #0000ff;">print</span><span style="color: #000000;"> anova_results
+</span><span style="color: #008000;">#</span><span style="color: #008000;">output</span>
+                   df        sum_sq     mean_sq   F  PR(&gt;<span style="color: #000000;">F)
+C(id)               </span>7  2.373613e+03  339.087619<span style="color: #000000;">   0     NaN
+C(nutrient)         </span>2  1.456133e+02   72.806667<span style="color: #000000;">   0     NaN
+C(id):C(nutrient)  </span>14  3.391667e+02   24.226190<span style="color: #000000;">   0     NaN
+Residual            0  </span>8.077936e-27         inf NaN     NaN</pre>
+</div>
+<p>也许数据选得不对，p-value全是空值23333，待我找个好点儿的数据再做一次多因素方差分析。</p>
+<p>3.重复测量设计的方差分析（单因素）&nbsp;&nbsp; ********待完善</p>
+<p>重复测量设计是对同一因变量进行重复测度，重复测量设计的方差分析可以是同一条件下进行的重复测度，也可以是不同条件下的重复测量。</p>
+<p>代码和多因素方差分析一样，思路不一样而已~但我还找不到多因素方差分析合适的数据所以这儿就先不写了2333</p>
+<p>&nbsp;4.混合设计的方差分析&nbsp;&nbsp; ********待完善</p>
+<p>#########统计学学得好的同学们，教教我吧。。</p>
+<p>(三)卡方检验</p>
+<p>　　卡方检验就是统计样本的实际观测值与理论推断值之间的偏离程度，实际观测值与理论推断值之间的偏离程度就决定卡方值的大小，卡方值越大，越不符合；卡方值越小，偏差越小，越趋于符合，若两个值完全相等时，卡方值就为0，表明理论值完全符合。（from 百度百科2333）</p>
+<p>1.单因素卡方检验</p>
+<p>数据源于网络，男女化妆与不化妆人数的理论值与实际值。</p>
+<div class="cnblogs_code">
+<pre><span style="color: #0000ff;">import</span><span style="color: #000000;"> numpy as np
+</span><span style="color: #0000ff;">from</span> scipy <span style="color: #0000ff;">import</span><span style="color: #000000;"> stats
+</span><span style="color: #0000ff;">from</span> scipy.stats <span style="color: #0000ff;">import</span><span style="color: #000000;"> chisquare
+observed </span>= np.array([15,95<span style="color: #000000;">])
+ </span><span style="color: #008000;">#</span><span style="color: #008000;">观测值：110学生中化妆的女生95人，化妆的男生15人</span>
+expected = np.array([55,55<span style="color: #000000;">])
+</span><span style="color: #008000;">#</span><span style="color: #008000;">理论值：110学生中化妆的女生55人，化妆的男生55人</span>
+<span style="color: #000000;">chisquare(observed,expected)
+</span><span style="color: #008000;">#</span><span style="color: #008000;">output</span>
+(58.18181818181818, 2.389775628860044e-14)</pre>
+</div>
+<p>2.多因素卡方检验*****正在研究中，学会了完善这一块~</p>
+<p>&nbsp;</p>
+<p>&nbsp;(四)计数统计<span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">（用的数据为tips.csv）</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">example：统计性别</span>
+count = df[<span style="color: #800000;">'</span><span style="color: #800000;">sex</span><span style="color: #800000;">'</span><span style="color: #000000;">].value_counts()
+</span><span style="color: #008000;">#</span><span style="color: #008000;">输出</span>
+<span style="color: #0000ff;">print</span><span style="color: #000000;"> count
+Male      </span>157<span style="color: #000000;">
+Female     </span>87<span style="color: #000000;">
+Name: sex, dtype: int64</span></pre>
+</div>
+<p>&nbsp;</p>
+<p>(五)回归分析&nbsp; *****待学习： 数据拟合，广义线性回归。。。。等等</p>
+<p>&nbsp;</p>
+<p><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">六.可视化 </span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">　　我觉得吧，其实看着excel就可以实现的功能为何那么复杂，excel确实够通用够便捷，但是处理很大数据量的话也许吃不消吧。学学python绘图也不赖，而且讲真，有的成效真的挺好看的。</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">(一)Seaborn</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<pre class="form-control font-rich has-selection"><span class="wmd-input-section"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token lf"><span class="token blockquote"><span class="token md md-gt"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token em"><span class="token md md-em md-start"><span class="token md md-em md-close"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token link"><span class="token md md-bracket-start"><span class="token md md-underlined-text"><span class="token md md-bracket-end"><span class="token md md-href"><span class="token md md-paren-end"><span class="token lf"><span class="token lf"><span class="token p"><span class="token lf"><span class="token p"><span class="token lf"><span class="token lf"><span class="wmd-input-section"><span class="token pre gfm"><span class="token md md-pre"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf"><span class="token lf">我学数据分析可视化是从学习Seaborn入门的，Seaborn是基于matplotlib的Python可视化库，刚开始便接触matplotlib难免有些吃力，参数多且难理解，但是慢慢来总会学会的。还有关键的一点是，seaborn画出来的图好好看。。</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">基础导入</span>
+<span style="color: #0000ff;">import</span><span style="color: #000000;"> numpy as np
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> pandas as pd
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> seaborn as sns
+</span><span style="color: #0000ff;">import</span><span style="color: #000000;"> matplotlib as mpl
+</span><span style="color: #0000ff;">import</span> matplotlib.pyplot as plt</pre>
+</div>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre><span style="color: #008000;">#</span><span style="color: #008000;">小费数据真的挺好的，这儿用tips作为example</span>
+tips = sns.load_dataset(<span style="color: #800000;">'</span><span style="color: #800000;">tips</span><span style="color: #800000;">'</span>) <span style="color: #008000;">#</span><span style="color: #008000;">从网络环境导入数据tips<br /></span></pre>
+</div>
+<p>&nbsp;</p>
+<p>1.lmplot函数</p>
+<p>lmplot(x, y, data, hue=None, col=None, row=None, palette=None, col_wrap=None, size=5, aspect=1, markers='o', sharex=True, sharey=True, hue_order=None, col_order=None, row_order=None, legend=True, legend_out=True, x_estimator=None, x_bins=None, x_ci='ci', scatter=True, fit_reg=True, ci=95, n_boot=1000, units=None, order=1, logistic=False, lowess=False, robust=False, logx=False, x_partial=None, y_partial=None, truncate=False, x_jitter=None, y_jitter=None, scatter_kws=None, line_kws=None)<br /><br />功能：Plot data and regression model fits across a FacetGrid.&nbsp;</p>
+<p>下面就不同的例子，对lmplot的参数进行解释</p>
+<p>例子1.&nbsp; 画出总账单和小费回归关系图 </p>
+<p>用到了lmplot(x, y, data,scatter_kws）</p>
+<p>x,y,data一目了然这儿就不多解释了，<span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #000000;">scatter_kws和</span></span></span></span></span></span></span><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #000000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #000000;">line_kws的官方解释如下：</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p><strong>{scatter,line}_kws</strong> : dictionarie</p>
+<p>Additional keyword arguments to pass to <code class="docutils literal"><span class="pre">plt.scatter</span></code> and
+<code class="docutils literal"><span class="pre">plt.plot</span></code>.</p>
+<p><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #800000;"><span style="color: #000000;">scatter为点，line为线。其实就是用字典去限定点和线的各种属性，如例子所示，散点的颜色为灰石色，线条的颜色为印度红，成像效果就是这样点线颜色分离，展现效果很好。大家也可以换上自己想要的图片属性。</span></span></span></span></span></span></span></p>
+<div class="cnblogs_code">
+<pre>sns.lmplot(<span style="color: #800000;">"<span style="color: #800000;">total_bill<span style="color: #800000;">", <span style="color: #800000;">"<span style="color: #800000;">tip<span style="color: #800000;">"<span style="color: #000000;">, tips,
+           scatter_kws={<span style="color: #800000;">"<span style="color: #800000;">marker<span style="color: #800000;">": <span style="color: #800000;">"<span style="color: #800000;">.<span style="color: #800000;">", <span style="color: #800000;">"<span style="color: #800000;">color<span style="color: #800000;">": <span style="color: #800000;">"<span style="color: #800000;">slategray<span style="color: #800000;">"<span style="color: #000000;">},
+           line_kws={<span style="color: #800000;">"<span style="color: #800000;">linewidth<span style="color: #800000;">": 1, <span style="color: #800000;">"<span style="color: #800000;">color<span style="color: #800000;">": <span style="color: #800000;">"<span style="color: #800000;">indianred<span style="color: #800000;">"}).savefig(<span style="color: #800000;">'<span style="color: #800000;">picture2<span style="color: #800000;">') </span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></pre>
+</div>
+<p><img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160312165254897-1437639322.png" alt="" /></p>
+<p>另外：颜色还可以使用RGB代码，具体对照表可以参考这个网站，可以自己搭配颜色：</p>
+<p>http://www.114la.com/other/rgb.htm</p>
+<p>marker也可以有多种样式，具体如下：</p>
+<p>.&nbsp; Point marker<br />
+,&nbsp; Pixel marker<br />
+o&nbsp; Circle marker<br />
+v&nbsp; Triangle down marker <br />
+^&nbsp; Triangle up marker <br />
+&lt;&nbsp; Triangle left marker <br />
+&gt;&nbsp; Triangle right marker <br />
+1&nbsp; Tripod down marker<br />
+2&nbsp; Tripod up marker<br />
+3&nbsp; Tripod left marker<br />
+4&nbsp; Tripod right marker<br />
+s&nbsp; Square marker<br />
+p&nbsp; Pentagon marker<br />
+*&nbsp; Star marker<br />
+h&nbsp; Hexagon marker<br />
+H&nbsp; Rotated hexagon D Diamond marker<br />
+d&nbsp; Thin diamond marker<br />
+| Vertical line (vlinesymbol) marker<br />
+_&nbsp; Horizontal line (hline symbol) marker<br />
++&nbsp; Plus marker<br />
+x&nbsp; Cross (x) marker</p>
+<div class="cnblogs_code">
+<pre>sns.lmplot(<span style="color: #800000;">"</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">"</span>, <span style="color: #800000;">"</span><span style="color: #800000;">tip</span><span style="color: #800000;">"</span><span style="color: #000000;">, tips,
+           scatter_kws</span>={<span style="color: #800000;">"</span><span style="color: #800000;">marker</span><span style="color: #800000;">"</span>: <span style="color: #800000;">"</span><span style="color: #800000;">.</span><span style="color: #800000;">"</span>,<span style="color: #800000;">"</span><span style="color: #800000;">color</span><span style="color: #800000;">"</span>:<span style="color: #800000;">"</span><span style="color: #800000;">#FF7F00</span><span style="color: #800000;">"</span><span style="color: #000000;">},
+           line_kws</span>={<span style="color: #800000;">"</span><span style="color: #800000;">linewidth</span><span style="color: #800000;">"</span>: 1, <span style="color: #800000;">"</span><span style="color: #800000;">color</span><span style="color: #800000;">"</span>: <span style="color: #800000;">"</span><span style="color: #800000;">#BF3EFF</span><span style="color: #800000;">"</span>}).savefig(<span style="color: #800000;">'</span><span style="color: #800000;">s1</span><span style="color: #800000;">'</span>)<br /><br />ps.我修改maker属性不成功不知为何，求解答</pre>
+</div>
+<p>&nbsp;</p>
+<p><img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160313112658335-1409296740.png" alt="" /></p>
+<p>例子2.用餐人数(size)和小费(tip)的关系图</p>
+<p>&nbsp;</p>
+<p><strong>官方解释：</strong></p>
+<p><strong>x_estimator</strong> : callable that maps vector -&gt; scalar, optional</p>
+<div>
+<p>Apply this function to each unique value of <code class="docutils literal"><span class="pre">x</span></code> and plot the resulting estimate. This is useful when <code class="docutils literal"><span class="pre">x</span></code> is a discrete variable. If <code class="docutils literal"><span class="pre">x_ci</span></code> is not <code class="docutils literal"><span class="pre">None</span></code>, this estimate will be bootstrapped and a confidence interval will be drawn.</p>
+<p>大概解释就是：<code>对拥有相同x水平的y值进行映射</code></p>
+</div>
+<div class="cnblogs_code">
+<pre><span style="color: #000000;">plt.figure()
+sns.lmplot(<span style="color: #800000;">'<span style="color: #800000;">size<span style="color: #800000;">', <span style="color: #800000;">'<span style="color: #800000;">tip<span style="color: #800000;">', tips, x_estimator= np.mean).savefig(<span style="color: #800000;">'<span style="color: #800000;">picture3<span style="color: #800000;">')</span></span></span></span></span></span></span></span></span></span></pre>
+</div>
+<p><img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160312165305194-585477503.png" alt="" /></p>
+<p><strong>{x,y}_jitter</strong> : floats, optional</p>
+<blockquote>
+<div>
+<p>Add uniform random noise of this size to either the <code class="docutils literal"><span class="pre">x</span></code> or <code class="docutils literal"><span class="pre">y</span></code> variables. The noise is added to a copy of the data after fitting the regression, and only influences the look of the scatterplot. This can be helpful when plotting variables that take discrete values.</p>
+</div>
+</blockquote>
+<blockquote>
+<p>jitter是个很有意思的参数, 特别是处理靶数据的overlapping过于严重的情况时, 通过增加一定程度的噪声(noise)实现数据的区隔化, 这样原始数据是若干 <strong>点簇</strong> 变成一系列密集邻近的点群. 另外, 有的人会经常将 <code>rug</code> 与 <code>jitter</code> 结合使用. 这依人吧.对于横轴取离散水平的时候, 用x_jitter可以让数据点发生水平的扰动.但扰动的幅度不宜过大。</p>
+</blockquote>
+<div class="cnblogs_code">
+<pre>sns.lmplot(<span style="color: #800000;">'<span style="color: #800000;">size<span style="color: #800000;">', <span style="color: #800000;">'<span style="color: #800000;">tip<span style="color: #800000;">', tips, x_jitter=.15).savefig(<span style="color: #800000;">'<span style="color: #800000;">picture4<span style="color: #800000;">')</span></span></span></span></span></span></span></span></span></pre>
+</div>
+<p><img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160312165316319-1277758159.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>seaborn还可以做出xkcd风格的图片，还挺有意思的</p>
+<div class="cnblogs_code">
+<pre><span style="color: #000000;">with plt.xkcd():
+    sns.color_palette(</span><span style="color: #800000;">'</span><span style="color: #800000;">husl</span><span style="color: #800000;">'</span>, 8<span style="color: #000000;">)
+    sns.set_context(</span><span style="color: #800000;">'</span><span style="color: #800000;">paper</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+    sns.lmplot(x</span>=<span style="color: #800000;">'</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">'</span>, y=<span style="color: #800000;">'</span><span style="color: #800000;">tip</span><span style="color: #800000;">'</span>, data=tips, ci=65).savefig(<span style="color: #800000;">'</span><span style="color: #800000;">picture1</span><span style="color: #800000;">'</span>)</pre>
+</div>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p><img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160312165243804-1434228984.png" alt="" /></p>
+<p>&nbsp;</p>
+<div class="cnblogs_code">
+<pre><span style="color: #000000;">with plt.xkcd():
+    sns.lmplot(</span><span style="color: #800000;">'</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">'</span>, <span style="color: #800000;">'</span><span style="color: #800000;">tip</span><span style="color: #800000;">'</span>, data=tips, hue=<span style="color: #800000;">'</span><span style="color: #800000;">day</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+    plt.xlabel(</span><span style="color: #800000;">'</span><span style="color: #800000;">hue = day</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+    plt.savefig(</span><span style="color: #800000;">'</span><span style="color: #800000;">picture5</span><span style="color: #800000;">'</span>)</pre>
+</div>
+<p><img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160312165326725-2025389920.png" alt="" /></p>
+<div class="cnblogs_code">
+<pre><span style="color: #000000;">with plt.xkcd():
+    sns.lmplot(</span><span style="color: #800000;">'</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">'</span>, <span style="color: #800000;">'</span><span style="color: #800000;">tip</span><span style="color: #800000;">'</span>, data=tips, hue=<span style="color: #800000;">'</span><span style="color: #800000;">smoker</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+    plt.xlabel(</span><span style="color: #800000;">'</span><span style="color: #800000;">hue = smoker</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+    plt.savefig(</span><span style="color: #800000;">'</span><span style="color: #800000;">picture6</span><span style="color: #800000;">'</span>)</pre>
+</div>
+<p><img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160312165337163-1436359480.png" alt="" /></p>
+<div class="cnblogs_code">
+<pre>sns.set_style(<span style="color: #800000;">'</span><span style="color: #800000;">dark</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+sns.set_context(</span><span style="color: #800000;">'</span><span style="color: #800000;">talk</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+sns.lmplot(</span><span style="color: #800000;">'</span><span style="color: #800000;">size</span><span style="color: #800000;">'</span>, <span style="color: #800000;">'</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">'</span>, tips, order=2<span style="color: #000000;">)
+plt.title(</span><span style="color: #800000;">'</span><span style="color: #800000;"># poly order = 2</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+plt.savefig(</span><span style="color: #800000;">'</span><span style="color: #800000;">picture7</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+plt.figure()
+sns.lmplot(</span><span style="color: #800000;">'</span><span style="color: #800000;">size</span><span style="color: #800000;">'</span>, <span style="color: #800000;">'</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">'</span>, tips, order=3<span style="color: #000000;">)
+plt.title(</span><span style="color: #800000;">'</span><span style="color: #800000;"># poly order = 3</span><span style="color: #800000;">'</span><span style="color: #000000;">)
+plt.savefig(</span><span style="color: #800000;">'</span><span style="color: #800000;">picture8</span><span style="color: #800000;">'</span>)</pre>
+</div>
+<p>&nbsp;</p>
+<pre class="form-control font-rich has-selection"></pre>
+<div class="cnblogs_code">
+<pre>sns.jointplot(<span style="color: #800000;">"</span><span style="color: #800000;">total_bill</span><span style="color: #800000;">"</span>, <span style="color: #800000;">"</span><span style="color: #800000;">tip</span><span style="color: #800000;">"</span>, tips).savefig(<span style="color: #800000;">'</span><span style="color: #800000;">picture9</span><span style="color: #800000;">'</span>)</pre>
+</div>
+<p>&nbsp;<img src="https://images2015.cnblogs.com/blog/911998/201603/911998-20160312165704147-1888740666.png" alt="" /></p>
+<p>&nbsp;</p>
+<p>(二)matplotlib ********待完善</p>
+<pre class="form-control font-rich has-selection"><span id="wmd-input-section-2" class="wmd-input-section"><span class="token p">&nbsp;</span></span></pre>
+<p>七.其它~</p>
+<p>(一)调用R</p>
+<p>让Python直接调用R的函数，下载安装rpy2模块即可~</p>
+<p>具体步骤：http://www.geome.cn/posts/python-%E9%80%9A%E8%BF%87rpy2%E8%B0%83%E7%94%A8-r%E8%AF%AD%E8%A8%80/</p>
+<p>亲测可用~ 大大大大大前提：电脑上安装了R</p>
+<p>(二)ipython ********待完善</p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">一、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">数据分析有关的</span><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US">python</span><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">库简介</span></p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">二、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">数据的导入和导出</span></p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">三、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">数据筛选</span></p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">四、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">数据描述</span></p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">五、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">数据处理</span></p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">六、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">统计分析</span></p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">七、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">可视化</span></p>
+<p class="MsoListParagraph" style="margin-top: 3.75pt; margin-right: 6.0pt; margin-bottom: 3.75pt; margin-left: 27.0pt; text-align: left; text-indent: -21.0pt; mso-char-indent-count: 0; mso-pagination: widow-orphan; mso-list: l0 level1 lfo1; tab-stops: 45.8pt 91.6pt 137.4pt 183.2pt 229.0pt 274.8pt 320.6pt 366.4pt 412.2pt 458.0pt 503.8pt 549.6pt 595.4pt 641.2pt 687.0pt 732.8pt;" align="left"><!--[if !supportLists]--><span style="font-size: 9.0pt; font-family: 'Courier New'; mso-fareast-font-family: 宋体; mso-bidi-font-family: 宋体; color: black; mso-font-kerning: 0pt;" lang="EN-US"><span style="mso-list: Ignore;">八、</span></span><!--[endif]--><span style="font-size: 9.0pt; font-family: 宋体; mso-ascii-font-family: 'Courier New'; mso-hansi-font-family: 'Courier New'; mso-bidi-font-family: 'Courier New'; color: black; mso-font-kerning: 0pt;">其它</span></p>
+<p>&nbsp;</p></div><div id="MySignature"></div>
+<div class="clear"></div>
+<div id="blog_post_info_block">
+<div id="BlogPostCategory"></div>
+<div id="EntryTag"></div>
+<div id="blog_post_info">
+</div>
+<div class="clear"></div>
+<div id="post_next_prev"></div>
+</div>
+
+
+		</div>
+		<div class = "postDesc">posted @ <span id="post-date">2016-03-12 16:55</span> <a href='https://www.cnblogs.com/zzhzhao/'>小星星☆</a> 阅读(<span id="post_view_count">...</span>) 评论(<span id="post_comment_count">...</span>)  <a href ="https://i.cnblogs.com/EditPosts.aspx?postid=5269217" rel="nofollow">编辑</a> <a href="#" onclick="AddToWz(5269217);return false;">收藏</a></div>
+	</div>
+	<script type="text/javascript">var allowComments=true,cb_blogId=272667,cb_entryId=5269217,cb_blogApp=currentBlogApp,cb_blogUserGuid='ac5f5e63-2ce8-e511-9fc1-ac853d9f53cc',cb_entryCreatedDate='2016/3/12 16:55:00';loadViewCount(cb_entryId);var cb_postType=1;var isMarkdown=false;</script>
+	
+</div><!--end: topics 文章、评论容器-->
+</div><a name="!comments"></a><div id="blog-comments-placeholder"></div><script type="text/javascript">var commentManager = new blogCommentManager();commentManager.renderComments(0);</script>
+<div id='comment_form' class='commentform'>
+<a name='commentform'></a>
+<div id='divCommentShow'></div>
+<div id='comment_nav'><span id='span_refresh_tips'></span><a href='javascript:void(0);' onclick='return RefreshCommentList();' id='lnk_RefreshComments' runat='server' clientidmode='Static'>刷新评论</a><a href='#' onclick='return RefreshPage();'>刷新页面</a><a href='#top'>返回顶部</a></div>
+<div id='comment_form_container'></div>
+<div class='ad_text_commentbox' id='ad_text_under_commentbox'></div>
+<div id='ad_t2'></div>
+<div id='opt_under_post'></div>
+<script async='async' src='https://www.googletagservices.com/tag/js/gpt.js'></script>
+<script>
+  var googletag = googletag || {};
+  googletag.cmd = googletag.cmd || [];
+</script>
+<script>
+  googletag.cmd.push(function() {
+        googletag.defineSlot('/1090369/C1', [300, 250], 'div-gpt-ad-1546353474406-0').addService(googletag.pubads());
+        googletag.defineSlot('/1090369/C2', [468, 60], 'div-gpt-ad-1539008685004-0').addService(googletag.pubads());
+        googletag.pubads().enableSingleRequest();
+        googletag.enableServices();
+  });
+</script>
+<div id='cnblogs_c1' class='c_ad_block'>
+    <div id='div-gpt-ad-1546353474406-0' style='height:250px; width:300px;'></div>
+</div>
+<div id='under_post_news'></div>
+<div id='cnblogs_c2' class='c_ad_block'>
+    <div id='div-gpt-ad-1539008685004-0' style='height:60px; width:468px;'></div>
+</div>
+<div id='under_post_kb'></div>
+<div id='HistoryToday' class='c_ad_block'></div>
+<script type='text/javascript'>
+ if(enablePostBottom()) {
+    codeHighlight();
+    fixPostBody();
+    setTimeout(function () { incrementViewCount(cb_entryId); }, 50);
+    deliverT2();
+    deliverC1();
+    deliverC2();    
+    loadNewsAndKb();
+    loadBlogSignature();
+    LoadPostInfoBlock(cb_blogId, cb_entryId, cb_blogApp, cb_blogUserGuid);
+    GetPrevNextPost(cb_entryId, cb_blogId, cb_entryCreatedDate, cb_postType);
+    loadOptUnderPost();
+    GetHistoryToday(cb_blogId, cb_blogApp, cb_entryCreatedDate);  
+}
+</script>
+</div>
+
+    
+	</div><!--end: forFlow -->
+	</div><!--end: mainContent 主体内容容器-->
+
+	<div id="sideBar">
+		<div id="sideBarMain">
+			
+<!--done-->
+<div class="newsItem">
+<h3 class="catListTitle">公告</h3>
+	<div id="blog-news"></div><script type="text/javascript">loadBlogNews();</script>
+</div>
+
+			<div id="blog-calendar" style="display:none"></div><script type="text/javascript">loadBlogDefaultCalendar();</script>
+			
+			<div id="leftcontentcontainer">
+				<div id="blog-sidecolumn"></div><script type="text/javascript">loadBlogSideColumn();</script>
+			</div>
+			
+		</div><!--end: sideBarMain -->
+	</div><!--end: sideBar 侧边栏容器 -->
+	<div class="clear"></div>
+	</div><!--end: main -->
+	<div class="clear"></div>
+	<div id="footer">
+		
+<!--done-->
+Copyright &copy;2019 小星星☆
+	</div><!--end: footer -->
+</div><!--end: home 自定义的最大容器 -->
+
+</body>
+</html>
