@@ -2,78 +2,7 @@
 <!DOCTYPE html>
 <html lang="zh-cn">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="referrer" content="origin" />
-    <title>Git关于pull,commit,push的总结</title>
-<meta property="og:description" content="现在我们来进行关于git bash的操作，正是由" />
-    <link type="text/css" rel="stylesheet" href="/bundles/blog-common.css?v=-duj5vpGTntb85GJoM3iRI972XwWcI-j8zmqDzyfu2w1"/>
-<link id="MainCss" type="text/css" rel="stylesheet" href="/skins/CodingLife/bundle-CodingLife.css?v=g4Oce5UBaUn_FUwadcT09ICEg5NkULQGtUpNhTtrI8U1"/>
-<link id="mobile-style" media="only screen and (max-width: 767px)" type="text/css" rel="stylesheet" href="/skins/CodingLife/bundle-CodingLife-mobile.css?v=nSeK_P8BAqpQ4UDLpcwd6yl-jVYCXnR833BwkQ30uqQ1"/>
-    <link title="RSS" type="application/rss+xml" rel="alternate" href="https://www.cnblogs.com/wnbahmbb/rss"/>
-    <link title="RSD" type="application/rsd+xml" rel="EditURI" href="https://www.cnblogs.com/wnbahmbb/rsd.xml"/>
-<link type="application/wlwmanifest+xml" rel="wlwmanifest" href="https://www.cnblogs.com/wnbahmbb/wlwmanifest.xml"/>
-    <script src="//common.cnblogs.com/scripts/jquery-2.2.0.min.js"></script>
-    <script>var currentBlogId=323596;var currentBlogApp='wnbahmbb',cb_enable_mathjax=false;var isLogined=false;</script>
-    <script src="/bundles/blog-common.js?v=tC8jAZ0wy3oshizgQb8icmqAxTSV8P2dARl7fIs4eoE1" type="text/javascript"></script>
-</head>
-<body>
-<a name="top"></a>
-
-
-<!--done-->
-<div id="home">
-<div id="header">
-	<div id="blogTitle">
-	<a id="lnkBlogLogo" href="https://www.cnblogs.com/wnbahmbb/"><img id="blogLogo" src="/Skins/custom/images/logo.gif" alt="返回主页" /></a>			
-		
-<!--done-->
-<h1><a id="Header1_HeaderTitle" class="headermaintitle" href="https://www.cnblogs.com/wnbahmbb/">蜗牛不爱海绵宝宝</a></h1>
-<h2></h2>
-
-
-
-		
-	</div><!--end: blogTitle 博客的标题和副标题 -->
-	<div id="navigator">
-		
-<ul id="navList">
-<li><a id="blog_nav_sitehome" class="menu" href="https://www.cnblogs.com/">博客园</a></li>
-<li><a id="blog_nav_myhome" class="menu" href="https://www.cnblogs.com/wnbahmbb/">首页</a></li>
-<li><a id="blog_nav_newpost" class="menu" rel="nofollow" href="https://i.cnblogs.com/EditPosts.aspx?opt=1">新随笔</a></li>
-<li><a id="blog_nav_contact" class="menu" rel="nofollow" href="https://msg.cnblogs.com/send/%E8%9C%97%E7%89%9B%E4%B8%8D%E7%88%B1%E6%B5%B7%E7%BB%B5%E5%AE%9D%E5%AE%9D">联系</a></li>
-<li><a id="blog_nav_rss" class="menu" href="https://www.cnblogs.com/wnbahmbb/rss">订阅</a>
-<!--<a id="blog_nav_rss_image" class="aHeaderXML" href="https://www.cnblogs.com/wnbahmbb/rss"><img src="//www.cnblogs.com/images/xml.gif" alt="订阅" /></a>--></li>
-<li><a id="blog_nav_admin" class="menu" rel="nofollow" href="https://i.cnblogs.com/">管理</a></li>
-</ul>
-		<div class="blogStats">
-			
-			<div id="blog_stats">
-<span id="stats_post_count">随笔 - 67&nbsp; </span>
-<span id="stats_article_count">文章 - 0&nbsp; </span>
-<span id="stats-comment_count">评论 - 7</span>
-</div>
-			
-		</div><!--end: blogStats -->
-	</div><!--end: navigator 博客导航栏 -->
-</div><!--end: header 头部 -->
-
-<div id="main">
-	<div id="mainContent">
-	<div class="forFlow">
-		
-        <div id="post_detail">
-<!--done-->
-<div id="topics">
-	<div class = "post">
-		<h1 class = "postTitle">
-			<a id="cb_post_title_url" class="postTitle2" href="https://www.cnblogs.com/wnbahmbb/p/6568179.html">Git关于pull,commit,push的总结</a>
-		</h1>
-		<div class="clear"></div>
-		<div class="postBody">
-			<div id="cnblogs_post_body" class="blogpost-body"><p>以前总是由于自己的自身的原因，对于每一次的git的操作，我都是通过eclipse或者是idea来进行的，但是</p>
-<p>我每一次都不是很清楚的关于这些方面的操作，现在我们来进行关于git bash的操作，正是由于这些操作使</p>
-<p>的自己对于git的操作有了一个比较清晰的认知了，首先我们先看一张图:</p>
+<p>首先我们先看一张图:</p>
 <p><img src="https://images2015.cnblogs.com/blog/1033579/201703/1033579-20170317195044479-1524873296.png" alt=""></p>
 <p>首先我们必须要先理解这几个概念:暂存区，本地仓库，远程仓库</p>
 <p>首先暂存区这个是我们每一次进行代码修改的地方，例如我们ieda的所编译的代码就是缓存区</p>
